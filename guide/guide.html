@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8" />
+<title>دليل المشروع — لغة الإشارة</title>
+<style>
+  @font-face {
+    font-family: "SFArabic";
+    src: url("file:///System/Library/Fonts/SFArabic.ttf") format("truetype");
+    font-weight: 400;
+  }
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "SFArabic", "Geeza Pro", sans-serif;
+    direction: rtl;
+    text-align: right;
+    color: #1c1917;
+    font-size: 12.2pt;
+    line-height: 1.65;
+    margin: 0;
+  }
+  h1 { font-size: 26pt; line-height: 1.25; margin: 0 0 8px; }
+  h2 {
+    font-size: 16pt;
+    margin: 20px 0 8px;
+    color: #111827;
+    border-bottom: 2px solid #111827;
+    padding-bottom: 4px;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 13.2pt; margin: 12px 0 4px; page-break-after: avoid; }
+  p { margin: 0 0 8px; }
+  ul, ol { margin: 4px 0 10px; padding-right: 18px; }
+  li { margin-bottom: 3px; }
+  strong { font-weight: 700; }
+  .cover {
+    background: #111827;
+    color: white;
+    padding: 26px 24px 20px;
+    margin: 0 0 16px;
+  }
+  .cover p { color: #d1d5db; margin: 0; }
+  .kicker { color: #86efac; font-size: 12pt; margin-bottom: 8px; }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px;
+    font-size: 11pt;
+  }
+  th, td {
+    border: 1px solid #e5e7eb;
+    padding: 5px 7px;
+    vertical-align: top;
+    text-align: right;
+  }
+  th { background: #111827; color: white; font-weight: 600; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  code, pre, .ltr { font-family: Menlo, Consolas, monospace; }
+  code {
+    direction: ltr;
+    unicode-bidi: embed;
+    background: #f3f4f6;
+    padding: 0 4px;
+    border-radius: 4px;
+    font-size: 10.2pt;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+    background: #0f172a;
+    color: #e5e7eb;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 9.4pt;
+    line-height: 1.45;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  .note {
+    background: #fff7ed;
+    border-right: 4px solid #ea580c;
+    padding: 8px 12px;
+    margin: 8px 0 12px;
+  }
+  .ok {
+    background: #f0fdf4;
+    border-right: 4px solid #16a34a;
+    padding: 8px 12px;
+    margin: 8px 0 12px;
+  }
+  .flow {
+    direction: ltr;
+    text-align: center;
+    background: #f8fafc;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px;
+    font-family: Menlo, Consolas, monospace;
+    font-size: 10pt;
+    line-height: 1.55;
+    margin: 8px 0 12px;
+  }
+  .q { font-weight: 700; margin-top: 8px; }
+  .small { color: #4b5563; font-size: 11pt; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="kicker">مشروع سداسي · Visual Tracking · Sujet 10</div>
+  <h1>لغة الإشارة</h1>
+  <p>دليل بالدارجة: المشروع الكل، الموديل، كل ملف، الكود بالتفصيل، وأسئلة تنجم الأستاذة تسألهم.</p>
+  <p class="small" style="color:#9ca3af; margin-top:10px;">Langue des signes · MediaPipe Gesture Recognizer · 21 كلمة</p>
+</div>
+
+<h2>1. شنوة المشروع؟</h2>
+<p>التطبيق اسمو <strong>Langue des signes</strong>. هذا <strong>Sujet 10</strong> من كاهييه الدكتوره <strong>Rihab Laajili</strong>، سنة خامسة هندسة معلوماتية، محور <strong>Landmark Tracking</strong>.</p>
+<p>الكاميرا تشوف يد واحدة، تتبع 21 نقطة متاعها مع الوقت، تعرف إشارة من قائمة محدودة، وتكتب الكلمة بالفرنسية. الكلمات يتجمّعوا في جملة، كيما:</p>
+<p class="ltr" style="font-size:14pt;"><strong>Je Veux Faire Un Café</strong></p>
+<p>المطلوب مش رسم مربعات. المطلوب وظيفة: اليد تتحول لنص يتقرا. ما استعملناش لغة الإشارة التونسية ولا الفرنسية الرسمية. استعملنا مفردات صغيرة، كل كلمة عندها شكل يد واحد، والكود يفرّق الأشكال على بعضهم.</p>
+
+<h2>2. علاش الموديل هذا؟</h2>
+<p>الموديل هو <strong>MediaPipe Gesture Recognizer</strong> متاع Google. الملف:</p>
+<pre>models/gesture_recognizer.task</pre>
+<p>الحجم تقريب <strong>8 ميغا</strong>. يخدم على البروسيسور، بلا كارت شاشة. ما يتلقّاش من الإنترنت وقت الديمو: الملف موجود في المجلد.</p>
+<p>يعرف 7 إشارات جاهزة، وبس:</p>
+<pre>Open_Palm   Thumb_Up   Thumb_Down   Victory
+Pointing_Up   Closed_Fist   ILoveYou</pre>
+<p>على كل صورة يعمل ثلاثة حاجات، وهو يعتمد على الصورة اللي فاتت (وضع <strong>VIDEO</strong>):</p>
+<ol>
+  <li>يلقى اليد.</li>
+  <li>يحط <strong>21 نقطة</strong> (معصم وأصابع).</li>
+  <li>يعطي اسم الإشارة وثقة بين 0 و 1. كان ما يعرفهاش، الاسم يكون <code>None</code>.</li>
+</ol>
+<p><strong>ما دربناش الموديل.</strong> القائمة صغيرة، وهو متدرّب على السبعة. التدريب يحتاج صور كثير ووقت، وما يحلّش الكلمات اللي ما يعرفهاش. اللي زدناه إحنا هو المنطق فوق النقاط: أشكال أصابع أخرى، ثبات في الزمن، تلويح «أو روفوار»، وبناء الجملة.</p>
+<div class="note">في البرزنتيشن قولها هكا: «الموديل يعطي 7 أسماء ويتبع اليد. الكود يقرا الـ 21 نقطة باش يزيد كلمات أخرى، ويثبّت الإشارة باش ما تتكتبش من فريم واحد غالط.»</div>
+
+<h2>3. الـ 21 نقطة</h2>
+<p>النقاط مرقّمة من 0 لـ 20. الإحداثيات <code>x</code> و <code>y</code> بين 0 و 1. <code>y</code> يزيد لتحت: الصباع اللي لفوق عندو <code>y</code> أصغر.</p>
+<table>
+  <tr><th>النقاط</th><th>العضو</th></tr>
+  <tr><td class="ltr">0</td><td>المعصم. مساره هو الخط البرتقالي، وهو اللي نقيسوا بيه التلويح.</td></tr>
+  <tr><td class="ltr">1 – 4</td><td>الإبهام. 4 هي القمة.</td></tr>
+  <tr><td class="ltr">5 – 8</td><td>السبابة. 8 هي القمة، 5 هي القاعدة.</td></tr>
+  <tr><td class="ltr">9 – 12</td><td>الوسطى.</td></tr>
+  <tr><td class="ltr">13 – 16</td><td>البنصر.</td></tr>
+  <tr><td class="ltr">17 – 20</td><td>الخنصر (الأوريكيولير).</td></tr>
+</table>
+<p>باش نعرفوا صباع ممدود ولا مطوي، نقارنوا بعد القمة على المعصم ببعد المفصل على المعصم. كان القمة أبعد، الصباع ممدود. هذا في <code>extended_fingers</code> داخل <code>fingers.py</code>.</p>
+
+<h2>4. الكلمات الكل: كيفاش تتعمل وكيفاش الكود يقراها</h2>
+<p>السبعة الأوائل يجيوا من الموديل كان الشكل ماشي شكل خاص. الباقي يتجاب من هندسة الأصابع، <strong>قبل</strong> ما نثقوا في اسم الموديل، خاطر الموديل يخلطهم مع السبعة.</p>
+<table>
+  <tr><th>الكلمة</th><th>تعمل هكا</th><th>منين تجي</th></tr>
+  <tr><td>Bonjour</td><td>كف مفتوح، الأصابع مفرودة لفوق، واليد واقفة تقريب 0.9 ثانية</td><td><code>Open_Palm</code> ولا الأصابع مفرقة</td></tr>
+  <tr><td>Au revoir</td><td>نفس الكف، تلوّح يمين ويسار</td><td>كف + مسار المعصم</td></tr>
+  <tr><td>Oui</td><td>الإبهام لفوق</td><td><code>Thumb_Up</code></td></tr>
+  <tr><td>Non</td><td>الإبهام لتحت</td><td><code>Thumb_Down</code></td></tr>
+  <tr><td>Merci</td><td>سبابة ووسطى مفرودين، شكل V</td><td><code>Victory</code></td></tr>
+  <tr><td>Je</td><td>السبابة وحدها لفوق. الإبهام ينجم يكون مبعد</td><td><code>Pointing_Up</code></td></tr>
+  <tr><td>Stop</td><td>قبضة مسكرة</td><td><code>Closed_Fist</code></td></tr>
+  <tr><td>Aime</td><td>إبهام + سبابة + خنصر</td><td><code>ILoveYou</code></td></tr>
+  <tr><td>D'accord</td><td>دائرة بين الإبهام والسبابة، والثلاثة الآخرين ممدودين</td><td>هندسة، شكل OK</td></tr>
+  <tr><td>Appelle</td><td>إبهام وخنصر برك</td><td>هندسة</td></tr>
+  <tr><td>Bien</td><td>سبابة وخنصر لفوق، الوسطى والبنصر مطويين</td><td>هندسة</td></tr>
+  <tr><td>Veux</td><td>السبابة والوسطى ملتصقين</td><td>هندسة: المسافة بين القمتين صغيرة</td></tr>
+  <tr><td>Vous</td><td>أربعة أصابع ملتصقين لفوق</td><td>هندسة: الفراغات كلهم صغار</td></tr>
+  <tr><td>Tu</td><td>السبابة لليسار على الشاشة</td><td>اتجاه السبابة</td></tr>
+  <tr><td>Elle</td><td>السبابة لليمين على الشاشة، حتى كان الإبهام طالع</td><td>اتجاه السبابة</td></tr>
+  <tr><td>Ici</td><td>السبابة وحدها لتحت</td><td>اتجاه السبابة</td></tr>
+  <tr><td>Prendre</td><td>الكف مفتوح والأصابع للجنب، مش لفوق</td><td>هندسة</td></tr>
+  <tr><td>Faire</td><td>الكف لتحت: السبابة وزيد اثنين أصابع على الأقل لتحت</td><td>هندسة</td></tr>
+  <tr><td>Un</td><td>الخنصر وحده لفوق. السبابة والوسطى مطويين. البنصر ينجم يطلع معاه</td><td>هندسة</td></tr>
+  <tr><td>Café</td><td>السبابة والوسطى لتحت. البنصر ينجم يتبع. الخنصر يبقى مطوي</td><td>هندسة</td></tr>
+  <tr><td>Petit</td><td>قمة الإبهام تلمس قمة السبابة، والثلاثة الآخرين مطويين</td><td>هندسة</td></tr>
+</table>
+<div class="note"><strong>بين كل كلمة، نزّل يدك.</strong> كان تخلّي نفس الشكل طالع، الكلمة ما تتزادش مرة ثانية. هذا متعمّد.</div>
+<div class="ok">الأشكال المتشابهة ما يتسماوش بالكلمة الغالطة. كان الشكل في النص (مش واضح)، الكود يرجع <code>None</code> ويخلّي الموديل يقرر، ولا ما يكتب والو. مثال: V مفتوحة = Merci، ونفس الصبعين ملتصقين = Veux. السبابة لفوق = Je حتى كان الأصابع الآخرين متعلقين لتحت. الخنصر وحده = Un. سبابة + خنصر = Bien.</div>
+
+<h2>5. الطريق من الكاميرا للجملة</h2>
+<div class="flow">
+Caméra أو فيديو<br>
+↓ مرآة للكاميرا (اليد اليمين تبان على اليمين) — قبل الموديل<br>
+↓ العرض يتقصّ لـ 720 بكسل<br>
+↓ MediaPipe VIDEO : 21 نقطة + اسم + ثقة<br>
+↓ fingers.classify : شكل خاص، وإلا اسم الموديل<br>
+↓ Stabilizer : 8 مرات من آخر 12 فريم، والثقة ≥ 0.5<br>
+↓ كف يلوّح → Au revoir<br>
+↓ كف واقف 0.9 ثانية → Bonjour<br>
+↓ كلمة جديدة في الجملة، مرة واحدة حتى تنزل اليد
+</div>
+<p>على الصورة: هيكل أخضر، نقطة المعصم أكبر، وخط برتقالي هو مسار المعصم. الكلمة الكبيرة فوق، والجملة في الشريط لتحت. على يمين النافذة: جدول الإشارات (يتصفّح بالأسهم مش باليد)، والأزرار.</p>
+
+<h2>6. كل ملف شنوة فيه</h2>
+<table>
+  <tr><th>الملف</th><th>شنوة يعمل، بالتفصيل</th></tr>
+  <tr><td class="ltr">app.py</td><td>النافذة (OpenCV، مش Tkinter). يفتح الكاميرا ولا الفيديو، يقلب الصورة كان المرآة شغالة، ينادي الموديل، يرسم الواجهة: فيديو، جدول، جملة، أزرار. الأسهم متاع الكيبورد هي اللي تحرّك الجدول. الماوس ما يسكرولّش القائمة.</td></tr>
+  <tr><td class="ltr">sign_lang/recognizer.py</td><td>يحمّل <code>gesture_recognizer.task</code> في وضع VIDEO، يد واحدة. <code>detect</code> ترجع النقاط بالبكسل، النقاط بين 0 و 1 (مع <code>z</code>)، اسم الإشارة، الثقة، وموضع المعصم.</td></tr>
+  <tr><td class="ltr">sign_lang/fingers.py</td><td>المنطق اللي الموديل ما يعرفوش. يقرا شكون الصباع الممدود ووين يشيّر، ويرجع كود الكلمة ولا <code>None</code>.</td></tr>
+  <tr><td class="ltr">sign_lang/translator.py</td><td>القاموس (21 كلمة)، الثبات، كشف التلويح، بناء الجملة، المسح، وملف الـ bilan.</td></tr>
+  <tr><td class="ltr">sign_lang/drawing.py</td><td>يرسم العظام الـ 21 والنص على الفريم. ما يبنيش الجملة.</td></tr>
+  <tr><td class="ltr">sign_lang/__init__.py</td><td>يخلّي <code>sign_lang</code> باكاج Python. فاضي تقريب.</td></tr>
+  <tr><td class="ltr">models/gesture_recognizer.task</td><td>أوزان الموديل. كان يتحذف، البرنامج يوقف من الأول برسالة واضحة.</td></tr>
+  <tr><td class="ltr">self_test.py</td><td>24 اختبار للمنطق بلا كاميرا حقيقية، وفي الآخر يحمّل الموديل على صورة سوداء.</td></tr>
+  <tr><td class="ltr">run.sh</td><td>ينشئ <code>.venv</code> كان ناقص، ويثبّت <code>requirements.txt</code>، ويشغّل <code>app.py</code>.</td></tr>
+  <tr><td class="ltr">requirements.txt</td><td><code>mediapipe</code>، <code>opencv-python</code>، <code>numpy</code>، <code>Pillow</code>.</td></tr>
+  <tr><td class="ltr">README.md</td><td>الشرح بالفرنسية للتسليم. هذا الدليل بالدارجة للمراجعة.</td></tr>
+  <tr><td class="ltr">sessions/</td><td>ملفات bilan: الجملة، وقت كل كلمة، والثقة.</td></tr>
+  <tr><td class="ltr">guide/guide.html</td><td>مصدر الدليل هذا. الـ PDF يتولد منو.</td></tr>
+</table>
+<p>ما فماش ملف تدريب، وما فماش شبكة عصبية مكتوبة بإيدنا. التصنيف الزايد كله هندسة على النقاط.</p>
+
+<h2>7. السانتاكس اللي تستحقها</h2>
+<h3>import</h3>
+<p>يجيب كود جاهز.</p>
+<pre>import cv2
+from sign_lang.fingers import classify</pre>
+<p><code>cv2</code> هي OpenCV: الكاميرا والصورة والنافذة. <code>classify</code> دالة من ملفنا.</p>
+<h3>def و class و self</h3>
+<p><code>def</code> دالة. <code>class</code> نوع. <code>self</code> هو الكائن: الجملة والعداد والموديل مخزّنين فيه.</p>
+<pre>class SignTranslator:
+    def undo(self):
+        self.words.pop()</pre>
+<h3>if / elif / else</h3>
+<p>أول شرط صحيح هو اللي يتنفّذ. قلب <code>classify</code> وقلب <code>update</code> مبنيين هكا: الشكل الأدق يجي قبل الشكل العام.</p>
+<h3>dict و set</h3>
+<p>القاموس مفتاح ثم قيمة. المجموعة <code>set</code> ما فيهاش ترتيب، ونستعملوها لأسماء الأصابع الممدودة.</p>
+<pre>_MODEL_CODES = {"Open_Palm": "bonjour", "Thumb_Up": "oui"}
+fingers = {"index", "pinky"}</pre>
+<h3>deque</h3>
+<p>قائمة طولها محدود. كي تزيد والطول يوفى، الأول يطيح. آخر 12 إشارة، وآخر مواضع المعصم.</p>
+<h3>None</h3>
+<p>«ما فماش». ما فماش يد، ولا الشكل ما يستاهلش كلمة. البرنامج ما يخمّمش أقرب كلمة.</p>
+
+<h2>8. الكود مقطع بمقطع</h2>
+
+<h3>أ. recognizer.py — الموديل</h3>
+<p>الكلاس <code>HandRecognizer</code> يفتح الموديل مرة واحدة.</p>
+<pre>options = vision.GestureRecognizerOptions(
+    base_options=BaseOptions(model_asset_path=str(self.model_path)),
+    running_mode=vision.RunningMode.VIDEO,
+    num_hands=1,
+    min_hand_detection_confidence=0.5,
+    min_hand_presence_confidence=0.5,
+    min_tracking_confidence=0.5,
+)</pre>
+<p><code>num_hands=1</code> باش ما نخلطوش يدين. العتبات 0.5: كان الكشف ضعيف، ما نرجعوش يد.</p>
+<p><code>detect</code> تحوّل BGR لـ RGB (OpenCV معكوس على MediaPipe)، وتزيد الوقت 33 ميلي ثانية في كل نداء. وضع VIDEO يرفض الوقت كان يرجع لورّا. على هذا، تبديل الكاميرا بالفيديو يعمل <code>reset</code> والوقت يرجع لصفر.</p>
+<pre>self.timestamp_ms += 33
+result = self.recognizer.recognize_for_video(mp_image, self.timestamp_ms)
+if not result.hand_landmarks:
+    return None</pre>
+<p>النقطة 0 هي المعصم. <code>wrist_x</code> بين 0 و 1 هو اللي تستعملو موجة Au revoir. <code>landmarks</code> فيها <code>z</code> أيضا، أما قرارات الأصابع تستعمل <code>x</code> و <code>y</code> برك.</p>
+
+<h3>ب. fingers.py — الكلمات اللي الموديل ما يعرفهاش</h3>
+<p>الدالة <code>classify(landmarks, model_gesture)</code> ترجع كود ولا <code>None</code>.</p>
+<p>كان ما فماش نقاط، نثقوا في اسم الموديل مباشرة (هذا يخلّي الاختبارات تخدم بلا يد مرسومة):</p>
+<pre>if not landmarks:
+    return _MODEL_CODES.get(model_gesture)</pre>
+<p>كان فما نقاط، الترتيب هذا مهم. الشكل الخاص يجي قبل الموديل، خاطر الموديل يقول <code>Open_Palm</code> ولا <code>Pointing_Up</code> على أشكال ما يعرفهاش:</p>
+<ol>
+  <li>D'accord: قرصة والثلاثة أصابع ممدودين.</li>
+  <li>Petit: الإبهام لاصق في قمة السبابة والباقي مطوي.</li>
+  <li>Appelle: إبهام وخنصر، والباقي مطوي.</li>
+  <li>Un: الخنصر لفوق، والسبابة والوسطى ما همش لفوق.</li>
+  <li>Bien: سبابة وخنصر لفوق.</li>
+  <li>Café: سبابة ووسطى لتحت، والخنصر ما هوش ممدود لتحت كيماهم.</li>
+  <li>Prendre: أربعة أصابع للجنب.</li>
+  <li>Faire: سبابة لتحت ومعاها على الأقل صبعين آخرين لتحت. كان السبابة لفوق، هذا Je مش Faire.</li>
+  <li>Vous ولا Bonjour من الفراغات: فراغات صغار = Vous، فراغات كبار الكل = Bonjour، فراغ واحد في النص = ما نقررّوش.</li>
+  <li>Veux: سبابة ووسطى قراب من بعض. V مفتوحة تبقى للموديل = Merci.</li>
+  <li>اتجاه السبابة وحدها: يمين = Elle، يسار = Tu، لتحت = Ici.</li>
+  <li>من بعد، اسم الموديل: الكف = Bonjour، الإبهام = Oui أو Non، V = Merci، سبابة = Je، قبضة = Stop، ILoveYou = Aime.</li>
+</ol>
+<p>المسافة بين نقطتين في المستوى، بلا <code>z</code>:</p>
+<pre>def _distance(a, b):
+    return ((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) ** 0.5</pre>
+<p>صباع «لفوق» يعني القمة فوق المفصل (<code>dy</code> سالب) وماهيش مايلة برشا. «لتحت» عكسها، وطول الصباع لازم يكون واضح باش الطيّة الخفيفة ما تتسماش إشارة.</p>
+
+<h3>ج. Stabilizer — ما نكتبوش من فريم واحد</h3>
+<pre>STABLE_WINDOW = 12
+STABLE_NEEDED = 8
+MIN_SCORE = 0.5</pre>
+<p>آخر 12 كود. اللي يظهر 8 مرات على الأقل هو الثابت. ثقة تحت 0.5 ولا اسم فاضي: الفريم يتجاهل. هكا الومضة الغالطة ما تدخلش للجملة.</p>
+
+<h3>د. WaveDetector — Au revoir برك</h3>
+<p>ما نقراوش أي حركة. النقل والدوران ما يبدّلوش الكلمة. الاستثناء الوحيد: تلويح الكف.</p>
+<ul>
+  <li>آخر 18 موضع أفقي للمعصم.</li>
+  <li>الفرق بين أقصى اليمين وأقصى اليسار ≥ 0.10.</li>
+  <li>الاتجاه يبدّل على الأقل مرتين.</li>
+</ul>
+<p>حركة في اتجاه واحد تبقى Bonjour بعد الانتظار، مش Au revoir. قبضة تتحرك تبقى Stop، خاطر الموجة ما تتقبل كان الإشارة كف (<code>bonjour</code>).</p>
+
+<h3>هـ. SignTranslator — الجملة</h3>
+<p>كل فريم: <code>update(gesture, score, wrist_x, now, landmarks)</code>.</p>
+<pre>code = classify(landmarks, gesture) if hand_present else None
+self.stabilizer.push(code)
+stable = self.stabilizer.stable()
+waving = self.wave.update(wrist_x) and stable == "bonjour"</pre>
+<p>القرار:</p>
+<ul>
+  <li>ما فماش يد: نستناو 10 فريمات، وبعد نمسحوا الحالة ونقولوا «نزّل اليد بين الكلمات».</li>
+  <li>كف وثابت وهو يلوّح: نكتبوا Au revoir فيسع، بلا انتظار Bonjour.</li>
+  <li>كف ثابت بلا تلويح: نستناو <code>BONJOUR_DELAY = 0.9</code> ثانية، وبعد نكتبوا Bonjour.</li>
+  <li>أي كود آخر ثابت: نكتبوا الكلمة فيسع.</li>
+</ul>
+<p><code>_commit</code> يرفض الكلمة كان هي نفسها آخر كلمة مازالت ممسوكة (<code>latched</code>)، ولا نفس العائلة مازالت طالعة. Au revoir وعائلتها هي bonjour: بعد التلويح، الكف الواقف ما يتحولش لـ Bonjour حتى تنزل اليد.</p>
+<pre>def _commit(self, word, score, family):
+    if not word or word == self.latched:
+        return None
+    if family and family == self.latched_family:
+        return None
+    self.words.append(word)
+    self.history.append((heure, word, score))
+    return word</pre>
+<p><code>undo</code> يمسح آخر كلمة ويخلّي <code>latched</code> عليها، باش الإشارة اللي مازالت قدام الكاميرا ما ترجعش تتكتب وحدها.</p>
+<p><code>report</code> يكتب ملف النص: الجملة، عدد الكلمات، متوسط الثقة، ووقت كل كلمة. متوسط الثقة هو متوسط <code>score</code> متاع الموديل على الكلمات اللي تتكتبت، مش نسبة نجاح على قاعدة اختبار.</p>
+
+<h3>و. app.py — النافذة</h3>
+<p>Python على الماك، بلا Tkinter. الواجهة OpenCV. الخطوط Pillow، وإيموجي اليد من خط Apple Color Emoji، مقاس 32، وبعد يتقصّ ويتصغّر باش يبان في السطر.</p>
+<p>الحلقة:</p>
+<pre>while True:
+    frame = noir
+    if self.cap is not None and self.running:
+        grabbed = self.grab()          # قراءة + مرآة + تصغير
+        if grabbed is not None:
+            frame = grabbed if self.paused else self.analyze(grabbed)
+    canvas = self.compose(frame)
+    cv2.imshow(WINDOW, canvas)
+    key = cv2.waitKeyEx(10)</pre>
+<p><code>grab</code> تقلب الصورة بـ <code>cv2.flip</code> <strong>قبل</strong> <code>detect</code> كان المرآة شغالة. هكا اليمين على الشاشة هو يمين المستخدم، وإشارة Elle تبقى لليمين. مع الفيديو المرآة تطفي في الأول.</p>
+<p><code>analyze</code> تنادي <code>recognizer.detect</code> وبعد <code>translator.update</code> وبعد <code>draw_hand</code>.</p>
+<p>الجدول فيه 21 سطر ويبان منهم 14. التصفح بالأسهم (ولا <code>[</code> و <code>]</code>): ضغطة = سطر واحد. التكرار السريع يتحدد كل 0.08 ثانية باش ما يقفزش. <strong>اليد ما تحرّكش الجدول.</strong> عجلة الماوس متطفيّة.</p>
+<p>على الماك، نافذة Python في الخلفية ما تبانش. <code>focus_mac_app</code> يخلي العملية تطبيق عادي ويطلّع النافذة. الأسهم تتقرا من <code>waitKeyEx</code> ومن أحداث الماك، مش من <code>waitKey &amp; 0xFF</code> اللي يضيّع الأكواد الطويلة.</p>
+
+<h3>ز. drawing.py</h3>
+<p><code>HAND_BONES</code> أزواج النقاط اللي تتربط بخط أخضر. المعصم دائرة أكبر. <code>annotate</code> تحط الكلمة فوق والجملة لتحت. كان الكلمة أطول من العرض، تبين آخرها.</p>
+
+<h2>9. كيفاش تشغّلو</h2>
+<pre>cd ~/Desktop/rihaaab
+./run.sh</pre>
+<p>ولا:</p>
+<pre>.venv/bin/python app.py
+.venv/bin/python app.py video.mp4
+.venv/bin/python self_test.py</pre>
+<p>الاختبارات المفروض تخرج <code>24 tests passés.</code> كانوا يفشلوا، المنطق تبدّل ولا الاختبار ما عادش يوافق الكود. ما تقولش للأستاذة نسبة دقة ما قسناهاش: الاختبارات تثبت المنطق، مش قاعدة صور معلّمة.</p>
+<div class="ok">على جهاز آخر: <code>python3 -m venv .venv</code> ثم <code>.venv/bin/pip install -r requirements.txt</code> ثم <code>.venv/bin/python app.py</code>. جرّبناه على macOS Apple Silicon و Python 3.15.</div>
+
+<h2>10. الكاميرا والديمو</h2>
+<ol>
+  <li>شغّل <code>./run.sh</code>. انقر النافذة «Langue des signes».</li>
+  <li>اضغط <strong>C</strong> ولا الزر Ouvrir la caméra.</li>
+  <li>الإذن: <strong>Réglages Système → Confidentialité et sécurité → Caméra</strong>، وفعّل Terminal ولا Cursor.</li>
+  <li>اليد كاملة، تقريب 40 صم، الكف للشاشة، الضوء قدامك.</li>
+  <li>بين كل كلمة نزّل اليد حتى الكتابة تقول ما فماش يد.</li>
+</ol>
+<p>جملة ديمو: سبابة لفوق (Je)، صبعين ملتصقين (Veux)، كف لتحت (Faire)، خنصر لفوق (Un)، سبابة ووسطى لتحت (Café). الجملة: <strong>Je Veux Faire Un Café</strong>.</p>
+<table>
+  <tr><th>الحرف</th><th>يعمل</th></tr>
+  <tr><td>C</td><td>كاميرا</td></tr>
+  <tr><td>V</td><td>فيديو</td></tr>
+  <tr><td>Espace</td><td>Pause: الصورة تقف والتحليل يوقف</td></tr>
+  <tr><td>⌫</td><td>يمسح آخر كلمة</td></tr>
+  <tr><td>M</td><td>المرآة</td></tr>
+  <tr><td>↑ ↓</td><td>سطر في جدول الإشارات</td></tr>
+  <tr><td>Q</td><td>يخرج</td></tr>
+</table>
+<p>كان الكاميرا مرفوضة يوم البرزنتيشن: صوّر الفيديو بالهاتف، بين كل إشارة نزّل اليد، واضغط V. نفس الكود.</p>
+
+<h2>11. أسئلة تنجم الأستاذة تسألها، والجواب</h2>
+
+<p class="q">علاش MediaPipe مش YOLO ولا CNN درناها إحنا؟</p>
+<p>YOLO يلقى اليد ولا يعطي اسم الإشارة. شبكة من عندنا تحتاج آلاف الصور وما عندناش الوقت ولا الداتا. Gesture Recognizer يعطي الكشف، والـ 21 نقطة، والتصنيف، والتتبع، في ملف واحد خفيف. الكلمات الزايدة هندسة على نفس النقاط، مش موديل ثاني.</p>
+
+<p class="q">وين التراكينغ بالضبط؟</p>
+<p>وضع VIDEO: الموديل يربط اليد بالفريم اللي فات عبر <code>min_tracking_confidence</code>، والوقت يزيد وما يرجعش. وإحنا نرسم مسار المعصم، ونستعملوا فقط لتلويح Au revoir. باقي الكلمات أشكال ثابتة: تحريك اليد في الفضاء ما يبدّلش الكلمة.</p>
+
+<p class="q">شنوة الفرق بين detection و tracking؟</p>
+<p>Detection يلقى اليد في صورة وحدها. Tracking يحافظ على نفس اليد عبر الزمن. على هذا <code>recognize_for_video</code> تاخذ timestamp، وكان تبدّلنا المصدر نعملوا <code>reset</code>.</p>
+
+<p class="q">علاش ما درتوش fine-tuning؟</p>
+<p>السبعة إشارات الموديل يعرفهم. الباقي أشكال أصابع واضحة (خنصر، قرصة، اتجاه). التدريب ما يعطيناش الكلمات هاذي بلا داتا جديدة، ويزيد خطر الخلط. القيمة في المنطق: الثبات، التفريق، والجملة.</p>
+
+<p class="q">علاش 21 نقطة، وشنوّة النقطة 0؟</p>
+<p>معصم + 4 مفاصل × 5 أصابع. النقطة 0 المعصم: مسارها الخط البرتقالي، و<code>wrist_x</code> متاعها هو التلويح.</p>
+
+<p class="q">علاش الكلمة ما تتكتبش من أول فريم؟</p>
+<p><code>Stabilizer</code>: 8 من 12، وثقة على الأقل 0.5. فريم واحد غالط ما يكفيش.</p>
+
+<p class="q">علاش Bonjour أبطأ من Oui؟</p>
+<p>الكف هو أيضا بداية Au revoir. نستناو 0.9 ثانية بلا تلويح. كان المعصم بدّل الاتجاه مرتين والسعة ≥ 0.10، نكتبوا Au revoir وما نستناوش.</p>
+
+<p class="q">علاش الكلمة ما تتكررش واليد مازالت طالعة؟</p>
+<p><code>latched</code> يخزّن آخر كلمة. <code>_commit</code> يرفضها حتى تنزل اليد عشرة فريمات ويولى <code>latched = None</code>. المسح يعمل نفس الحاجة باش الكلمة الممسوحة ما ترجعش فيسع.</p>
+
+<p class="q">كيفاش تفرّق Je و Veux و Merci؟</p>
+<p>Je: السبابة وحدها لفوق. Veux: سبابة ووسطى قراب (المسافة أصغر من 0.22 من عرض الكف). Merci: نفس الصبعين مفرودين، والموديل يقول Victory. النص بين الاثنين ما يتسماش Veux.</p>
+
+<p class="q">كيفاش تفرّق Bonjour و Vous و Prendre؟</p>
+<p>Vous: أربعة أصابع لفوق والفراغات صغار. Bonjour: الفراغات كبار، ولا الموديل قال Open_Palm. Prendre: نفس الأصابع لكن للجنب، مش لفوق. فراغ واحد في الوسط ما يولّيش Bonjour.</p>
+
+<p class="q">كيفاش Un ما يختلطش مع Bien ولا Je ولا Appelle؟</p>
+<p>Un يتشاف قبل Bien. الشرط: الخنصر لفوق، والسبابة والوسطى ما همش لفوق. كان السبابة طالعة مع الخنصر، هذا Bien. كان الإبهام والخنصر برك، Appelle يجي قبل Un. السبابة وحدها لفوق تبقى Je حتى كان الخنصر متعلق، خاطر Un يرفض كان السبابة لفوق.</p>
+
+<p class="q">كيفاش Café ما يوليش Faire ولا Ici ولا Je؟</p>
+<p>Café: سبابة ووسطى لتحت، والخنصر ما هوش ممدود لتحت قدّهم. Ici: السبابة وحدها لتحت. Faire: السبابة لتحت ومعاها على الأقل صبعين، منهم الخنصر كان الكف كله نازل. Je: السبابة لفوق، حتى كان الباقي متعلق لتحت. الشرط الأول في Faire و Café هو أن السبابة ما تكونش لفوق.</p>
+
+<p class="q">علاش الشكل الغامض ما يعطيش أقرب كلمة؟</p>
+<p>أقرب كلمة هي الغلط اللي يبان للمستخدم. كان الهندسة ما تكفّيش، نرجعوا لاسم الموديل. كان حتى هو ما ينجمش، <code>None</code> والكلمة ما تتكتبش.</p>
+
+<p class="q">علاش المرآة قبل الموديل؟</p>
+<p>باش يمين الشاشة = يمين المستخدم. Elle هي السبابة لليمين بعد القلب. كان نقلبوا بعد الكشف، الاتجاهات تنعكس.</p>
+
+<p class="q">علاش الجدول ما يتبعش اليد؟</p>
+<p>التتبع كان يحرّك القائمة وحدها كي اليد تتحرك، والمستخدم ما يقراش. التصفح صار بالكيبورد برك، ضغطة بسطر، والسرعة محدودة.</p>
+
+<p class="q">علاش يد واحدة؟ وشنوة كان فما يدين؟</p>
+<p><code>num_hands=1</code>. اليد الثانية تتجاهل. المشروع محدود بهادي، والجملة تبنى من شكل واحد في الوقت.</p>
+
+<p class="q">كيفاش تقيّم؟</p>
+<p><code>self_test.py</code>: 24 اختبار. أمثلة: الكلمة تكتب مرة، تتعاود بعد ما تنزل اليد، التلويح ما يوليش Bonjour، القبضة المتحركة تبقى Stop، Un يكتب في الجملة حتى كان الموديل قال حاجة أخرى، Je ما يوليش Faire، السكرول ما يتبعش الإشارة. في الديمو، ملف <code>sessions/bilan_...</code> يعطي عدد الكلمات والثقة المتوسطة متاع الموديل. ما عندناش نسبة دقة على قاعدة صور، وما نختلقوهاش.</p>
+
+<p class="q">شنوة يصير كان الثقة ضعيفة ولا ما فماش يد؟</p>
+<p>تحت 0.5: الفريم فاضي. ما فماش يد: بعد شوية الفريمات الحالة تتصفر، والجملة اللي فاتت تبقى مكتوبة. الكلمة الجاية تنجم تكون حتى نفس الكلمة القديمة.</p>
+
+<p class="q">علاش OpenCV مش Tkinter؟</p>
+<p>Python 3.15 على الجهاز هذا ما فيهوش Tkinter. النافذة OpenCV، والنص والإيموجي بـ Pillow.</p>
+
+<p class="q">وين حدود المشروع؟ قولهم أنت.</p>
+<ul>
+  <li>يد واحدة.</li>
+  <li>21 معنى من اختيارنا، مش أبجدية، ومش لغة الإشارة الرسمية.</li>
+  <li>اليد لازم تكون كاملة. صباع مقطوع، ولا ضوء من ورا، يخلّي الموديل يقول None.</li>
+  <li>Bonjour يستنى تقريب ثانية باش ما يختلطش مع التلويح.</li>
+  <li>الأصابع القريبة (Veux / Merci، Un / Bien) تحتاج الشكل واضح. النص ما يكتبش كلمة غالطة عنوة.</li>
+  <li>ما فماش تدريب، إذن ما فماش نسبة دقة عامة نعرضوها.</li>
+</ul>
+
+<h2>12. الجملة اللي تبدأ بيها قدام الأستاذة</h2>
+<div class="ok">
+المشروع Sujet 10، Landmark Tracking. الكاميرا تتبع اليد بموديل MediaPipe Gesture Recognizer: 21 نقطة وسبعة أسماء جاهزة، وضع VIDEO. ما دربتش الموديل. فوق النقاط زدنا أشكال أصابع لكلمات أخرى، واستقرار في الزمن، وتلويح المعصم لإشارة Au revoir فقط، وبناء جملة فرنسية. بين كل كلمة ننزّل اليد. التراكينغ باين في مسار المعصم وفي ربط الفريم باللي قبله. الاختبارات 24، يراجعوا المنطق بلا ما نلصقوا نسبة ما قسناهاش.
+</div>
+<p class="small">الملف هذا للمراجعة بالدارجة. الشرح المطلوب بالفرنسية في <code>README.md</code>.</p>
+
+</body>
+</html>
